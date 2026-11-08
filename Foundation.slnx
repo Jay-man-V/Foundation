@@ -1,0 +1,81 @@
+<Solution>
+  <Folder Name="/0. Database/">
+    <Project Path="Foundation/Foundation.Database/Foundation.Database.sqlproj" Id="c0878ed5-120f-4f4c-a3ef-7d24ab72349b">
+      <Build />
+      <Deploy />
+    </Project>
+  </Folder>
+  <Folder Name="/0. Solution Items/" />
+  <Folder Name="/0. System &amp; Unit Tests/">
+    <Project Path="Foundation/_Tests/Foundation.Tests.CommandLine/Foundation.Tests.CommandLine.csproj" />
+    <Project Path="Foundation/_Tests/Foundation.Tests.System/Foundation.Tests.System.csproj" />
+    <Project Path="Foundation/_Tests/Foundation.Tests.Unit/Foundation.Tests.Unit.csproj" />
+    <Project Path="Foundation/_Tests/Foundation.Tests.Views/Foundation.Tests.Views.csproj" />
+  </Folder>
+  <Folder Name="/0.1. Foundation Client/" />
+  <Folder Name="/0.2. Foundation Server/" />
+  <Folder Name="/0.3. Foundation Web Tier/" />
+  <Folder Name="/1. Customer Contact/">
+    <Project Path="Applications/Customer Contact/JDV.CustomerContact.Client/JDV.CustomerContact.Client.csproj" />
+  </Folder>
+  <Folder Name="/1. Customer Contact/0. System &amp; Unit Tests/">
+    <Project Path="Applications/Customer Contact/_Tests/JDV.CustomerContact.Tests.System/JDV.CustomerContact.Tests.System.csproj" />
+    <Project Path="Applications/Customer Contact/_Tests/JDV.CustomerContact.Tests.Unit/JDV.CustomerContact.Tests.Unit.csproj" />
+    <Project Path="Applications/Customer Contact/_Tests/JDV.CustomerContact.Views/JDV.CustomerContact.Views.csproj" />
+  </Folder>
+  <Folder Name="/2. Accounts/">
+    <Project Path="Applications/JDV Accounts/JDV.Accounts.BusinessProcess/JDV.Accounts.BusinessProcess.csproj" />
+    <Project Path="Applications/JDV Accounts/JDV.Accounts.Client/JDV.Accounts.Client.csproj" />
+    <Project Path="Applications/JDV Accounts/JDV.Accounts.Common/JDV.Accounts.Common.csproj" />
+    <Project Path="Applications/JDV Accounts/JDV.Accounts.Interfaces/JDV.Accounts.Interfaces.csproj" />
+    <Project Path="Applications/JDV Accounts/JDV.Accounts.Models/JDV.Accounts.Models.csproj" />
+    <Project Path="Applications/JDV Accounts/JDV.Accounts.Repository/JDV.Accounts.Repository.csproj" />
+    <Project Path="Applications/JDV Accounts/JDV.Accounts.ViewModels/JDV.Accounts.ViewModels.csproj" />
+    <Project Path="Applications/JDV Accounts/JDV.Accounts.Views/JDV.Accounts.Views.csproj" />
+  </Folder>
+  <Folder Name="/2. Accounts/0. System &amp; Unit Tests/">
+    <Project Path="Applications/JDV Accounts/_Tests/JDV.Accounts.Tests.System/JDV.Accounts.Tests.System.csproj" />
+    <Project Path="Applications/JDV Accounts/_Tests/JDV.Accounts.Tests.Unit/JDV.Accounts.Tests.Unit.csproj" />
+    <Project Path="Applications/JDV Accounts/_Tests/JDV.Accounts.Tests.Views/JDV.Accounts.Tests.Views.csproj" />
+  </Folder>
+  <Folder Name="/3. National Lottery/">
+    <Project Path="Applications/National Lottery/JDV.NationalLottery.BusinessProcess/JDV.NationalLottery.BusinessProcess.csproj" />
+    <Project Path="Applications/National Lottery/JDV.NationalLottery.Client/JDV.NationalLottery.Client.csproj" />
+    <Project Path="Applications/National Lottery/JDV.NationalLottery.Common/JDV.NationalLottery.Common.csproj" />
+    <Project Path="Applications/National Lottery/JDV.NationalLottery.Interfaces/JDV.NationalLottery.Interfaces.csproj" />
+    <Project Path="Applications/National Lottery/JDV.NationalLottery.Models/JDV.NationalLottery.Models.csproj" />
+    <Project Path="Applications/National Lottery/JDV.NationalLottery.Repository/JDV.NationalLottery.Repository.csproj" />
+    <Project Path="Applications/National Lottery/JDV.NationalLottery.ViewModels/JDV.NationalLottery.ViewModels.csproj" />
+    <Project Path="Applications/National Lottery/JDV.NationalLottery.Views/JDV.NationalLottery.Views.csproj" />
+  </Folder>
+  <Folder Name="/3. National Lottery/0. System &amp; Unit Tests/">
+    <Project Path="Applications/National Lottery/_Tests/JDV.NationalLottery.Tests.System/JDV.NationalLottery.Tests.System.csproj" />
+    <Project Path="Applications/National Lottery/_Tests/JDV.NationalLottery.Tests.Unit/JDV.NationalLottery.Tests.Unit.csproj" />
+    <Project Path="Applications/National Lottery/_Tests/JDV.NationalLottery.Tests.View/JDV.NationalLottery.Tests.View.csproj" />
+  </Folder>
+  <Project Path="Foundation/Foundation.BusinessProcess/Foundation.BusinessProcess.csproj" />
+  <Project Path="Foundation/Foundation.Common/Foundation.Common.csproj" />
+  <Project Path="Foundation/Foundation.Core/Foundation.Core.csproj" />
+  <Project Path="Foundation/Foundation.DataAccess.Csv/Foundation.DataAccess.Csv.csproj" />
+  <Project Path="Foundation/Foundation.DataAccess.Database/Foundation.DataAccess.Database.csproj" />
+  <Project Path="Foundation/Foundation.DataAccess.MSSql/Foundation.DataAccess.MSSql.csproj" />
+  <Project Path="Foundation/Foundation.DataAccess.Oracle/Foundation.DataAccess.Oracle.csproj" />
+  <Project Path="Foundation/Foundation.DocumentGenerator/Foundation.DocumentGenerator.csproj" />
+  <Project Path="Foundation/Foundation.FileData.Client/Foundation.FileData.Client.csproj" />
+  <Project Path="Foundation/Foundation.Interfaces/Foundation.Interfaces.csproj" />
+  <Project Path="Foundation/Foundation.Models/Foundation.Models.csproj" />
+  <Project Path="Foundation/Foundation.Repository/Foundation.Repository.csproj" />
+  <Project Path="Foundation/Foundation.Resources/Foundation.Resources.csproj" />
+  <Project Path="Foundation/Foundation.Security/Foundation.Security.csproj" />
+  <Project Path="Foundation/Foundation.Server.ScheduledTasks/Foundation.Server.ScheduledTasks.csproj" />
+  <Project Path="Foundation/Foundation.Service/Foundation.Service.csproj" />
+  <Project Path="Foundation/Foundation.Services.Application/Foundation.Services.Application.csproj" />
+  <Project Path="Foundation/Foundation.Services.FileIdentification/Foundation.Services.FileIdentification.csproj" />
+  <Project Path="Foundation/Foundation.Services.Mail/Foundation.Services.Mail.csproj" />
+  <Project Path="Foundation/Foundation.Services.MessageQueue/Foundation.Services.MessageQueue.csproj" />
+  <Project Path="Foundation/Foundation.Services.UserInteraction/Foundation.Services.UserInteraction.csproj" />
+  <Project Path="Foundation/Foundation.Services.WebApi/Foundation.Services.WebApi.csproj" />
+  <Project Path="Foundation/Foundation.ViewModels/Foundation.ViewModels.csproj" />
+  <Project Path="Foundation/Foundation.Views/Foundation.Views.csproj" />
+  <Project Path="Foundation/Foundation.WorkflowEngine/Foundation.WorkflowEngine.csproj" />
+</Solution>

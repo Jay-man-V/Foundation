@@ -21,14 +21,14 @@
 
     <ItemGroup>
       <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.1" />
-      <PackageReference Include="MySql.Data" Version="26.7.0" />
-      <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.301" />
+      <PackageReference Include="MySql.Data" Version="26.10.0" />
+      <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.400" />
     </ItemGroup>
 
     <ItemGroup>
       <ProjectReference Include="..\Foundation.Common\Foundation.Common.csproj" />
       <ProjectReference Include="..\Foundation.Core\Foundation.Core.csproj" />
-      <ProjectReference Include="..\Foundation.DataAccess.FileData\Foundation.FileData.Client.csproj" />
+      <ProjectReference Include="..\Foundation.FileData.Client\Foundation.FileData.Client.csproj" />
       <ProjectReference Include="..\Foundation.Interfaces\Foundation.Interfaces.csproj" />
     </ItemGroup>
 

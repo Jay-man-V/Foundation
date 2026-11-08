@@ -292,7 +292,7 @@
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       </PackageReference>
       <PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
-      <PackageReference Include="System.DirectoryServices.AccountManagement" Version="10.0.13" />
+      <PackageReference Include="System.DirectoryServices.AccountManagement" Version="10.0.14" />
   </ItemGroup>
 
   <ItemGroup>
@@ -315,8 +315,10 @@
     <ProjectReference Include="..\..\Foundation.Core\Foundation.Core.csproj" />
     <ProjectReference Include="..\..\Foundation.DataAccess.Csv\Foundation.DataAccess.Csv.csproj" />
     <ProjectReference Include="..\..\Foundation.DataAccess.Database\Foundation.DataAccess.Database.csproj" />
-    <ProjectReference Include="..\..\Foundation.DataAccess.FileData\Foundation.FileData.Client.csproj" />
+    <ProjectReference Include="..\..\Foundation.DataAccess.MSSql\Foundation.DataAccess.MSSql.csproj" />
+    <ProjectReference Include="..\..\Foundation.DataAccess.Oracle\Foundation.DataAccess.Oracle.csproj" />
     <ProjectReference Include="..\..\Foundation.DocumentGenerator\Foundation.DocumentGenerator.csproj" />
+    <ProjectReference Include="..\..\Foundation.FileData.Client\Foundation.FileData.Client.csproj" />
     <ProjectReference Include="..\..\Foundation.Interfaces\Foundation.Interfaces.csproj" />
     <ProjectReference Include="..\..\Foundation.Models\Foundation.Models.csproj" />
     <ProjectReference Include="..\..\Foundation.Repository\Foundation.Repository.csproj" />

@@ -21,8 +21,10 @@
       <ProjectReference Include="..\..\..\Foundation\Foundation.Core\Foundation.Core.csproj" />
       <ProjectReference Include="..\..\..\Foundation\Foundation.DataAccess.Csv\Foundation.DataAccess.Csv.csproj" />
       <ProjectReference Include="..\..\..\Foundation\Foundation.DataAccess.Database\Foundation.DataAccess.Database.csproj" />
-      <ProjectReference Include="..\..\..\Foundation\Foundation.DataAccess.FileData\Foundation.FileData.Client.csproj" />
+      <ProjectReference Include="..\..\..\Foundation\Foundation.DataAccess.MSSql\Foundation.DataAccess.MSSql.csproj" />
+      <ProjectReference Include="..\..\..\Foundation\Foundation.DataAccess.Oracle\Foundation.DataAccess.Oracle.csproj" />
       <ProjectReference Include="..\..\..\Foundation\Foundation.DocumentGenerator\Foundation.DocumentGenerator.csproj" />
+      <ProjectReference Include="..\..\..\Foundation\Foundation.FileData.Client\Foundation.FileData.Client.csproj" />
       <ProjectReference Include="..\..\..\Foundation\Foundation.Interfaces\Foundation.Interfaces.csproj" />
       <ProjectReference Include="..\..\..\Foundation\Foundation.Models\Foundation.Models.csproj" />
       <ProjectReference Include="..\..\..\Foundation\Foundation.Repository\Foundation.Repository.csproj" />
