@@ -29,9 +29,10 @@ namespace Foundation.Tests.Unit.Foundation.Services.Application.ApplicationConfi
 
             ICore core = Substitute.For<ICore>();
             TheRepository = Substitute.For<IApplicationConfigurationRepository>();
+            ISecretProviderService secretProviderService = Substitute.For<ISecretProviderService>();
             IEncryptionService encryptionService = Substitute.For<IEncryptionService>();
 
-            TheService = new ApplicationConfigurationService(core, TheRepository, encryptionService);
+            TheService = new ApplicationConfigurationService(core, TheRepository, secretProviderService, encryptionService);
 
             UserProfile = Substitute.For<IUserProfile>();
         }

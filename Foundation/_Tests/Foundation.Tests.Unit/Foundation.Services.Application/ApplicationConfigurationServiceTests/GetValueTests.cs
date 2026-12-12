@@ -24,6 +24,7 @@ namespace Foundation.Tests.Unit.Foundation.Services.Application.ApplicationConfi
     {
         private IApplicationConfigurationService? TheService { get; set; }
         private IApplicationConfigurationRepository? TheRepository { get; set; }
+        private ISecretProviderService SecretProviderService { get; set; }
         private IEncryptionService EncryptionService { get; set; }
         private IUserProfile UserProfile { get; set; }
 
@@ -40,9 +41,10 @@ namespace Foundation.Tests.Unit.Foundation.Services.Application.ApplicationConfi
             core.CurrentLoggedOnUser.Returns(new CurrentUser(UserProfile));
 
             TheRepository = Substitute.For<IApplicationConfigurationRepository>();
+            SecretProviderService = Substitute.For<ISecretProviderService>();
             EncryptionService = Substitute.For<IEncryptionService>();
 
-            TheService = new ApplicationConfigurationService(core, TheRepository, EncryptionService);
+            TheService = new ApplicationConfigurationService(core, TheRepository, SecretProviderService, EncryptionService);
         }
 
         public override void TestCleanup()

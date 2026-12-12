@@ -1,5 +1,5 @@
 ﻿//-----------------------------------------------------------------------
-// <copyright file="ISecretProviderService.cs" company="JDV Software Ltd">
+// <copyright file="ISecretProviderRepository.cs" company="JDV Software Ltd">
 //     Copyright (c) JDV Software Ltd. All rights reserved.
 // </copyright>
 //-----------------------------------------------------------------------
@@ -12,19 +12,19 @@ namespace Foundation.Interfaces.Repository.Sec
     public interface ISecretProviderRepository
     {
         /// <summary>
-        /// Retrieves a secret by its name and application code
+        /// Retrieves a secret by its name and application id
         /// </summary>
-        /// <param name="applicationCode"></param>
+        /// <param name="applicationId"></param>
         /// <param name="secretName"></param>
         /// <returns></returns>
-        String GetSecretString(String applicationCode, String secretName);
+        String GetSecretString(AppId applicationId, String secretName);
 
         /// <summary>
-        /// Retrieves a secret by its name and application code
+        /// Retrieves a secret by its name and application id
         /// </summary>
-        /// <param name="applicationCode"></param>
+        /// <param name="applicationId"></param>
         /// <param name="secretName"></param>
         /// <returns></returns>
-        Byte[] GetSecretBytes(String applicationCode, String secretName);
+        Byte[] GetSecretBytes(AppId applicationId, String secretName);
     }
 }

@@ -45,5 +45,10 @@ namespace Foundation.Interfaces
         /// Whether the configuration value is encrypted.
         /// </summary>
         Boolean IsEncrypted { get; set; }
+
+        /// <summary>
+        /// Whether the configuration value is a secret.
+        /// </summary>
+        Boolean IsSecret { get; set; }
     }
 }

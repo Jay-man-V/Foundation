@@ -27,6 +27,7 @@ namespace Foundation.Models.Core
         private String _key = String.Empty;
         private Object? _value;
         private Boolean _isEncrypted;
+        private Boolean _isSecret;
 
         /// <inheritdoc cref="IApplicationConfiguration.ConfigurationScope"/>
         [NotMapped]
@@ -77,6 +78,14 @@ namespace Foundation.Models.Core
             set => this.SetPropertyValue(ref _isEncrypted, value);
         }
 
+        /// <inheritdoc cref="IApplicationConfiguration.IsSecret"/>
+        [Column(nameof(FDC.ApplicationConfiguration.IsSecret))]
+        public Boolean IsSecret
+        {
+            get => this._isSecret;
+            set => this.SetPropertyValue(ref _isSecret, value);
+        }
+
         /// <inheritdoc cref="IFoundationModel.GetPropertyValue(String)"/>
         public override Object? GetPropertyValue(String propertyName)
         {
@@ -89,6 +98,7 @@ namespace Foundation.Models.Core
                 case nameof(Key): retVal = Key; break;
                 case nameof(Value): retVal = Value; break;
                 case nameof(IsEncrypted): retVal = IsEncrypted; break;
+                case nameof(IsSecret): retVal = IsSecret; break;
             }
 
             return retVal;
@@ -105,6 +115,7 @@ namespace Foundation.Models.Core
             retVal._key = this._key;
             retVal._value = this._value;
             retVal._isEncrypted = this._isEncrypted;
+            retVal._isSecret = this._isSecret;
 
             retVal.Initialising = false;
 
@@ -157,6 +168,7 @@ namespace Foundation.Models.Core
                 }
 
                 hashCode = hashCode * constant + EqualityComparer<Boolean>.Default.GetHashCode(IsEncrypted);
+                hashCode = hashCode * constant + EqualityComparer<Boolean>.Default.GetHashCode(IsSecret);
             }
 
             return hashCode;
@@ -178,6 +190,7 @@ namespace Foundation.Models.Core
                 retVal &= EqualityComparer<String>.Default.Equals(this.Key, right.Key);
                 retVal &= EqualityComparer<Object>.Default.Equals(this.Value, right.Value);
                 retVal &= EqualityComparer<Boolean>.Default.Equals(this.IsEncrypted, right.IsEncrypted);
+                retVal &= EqualityComparer<Boolean>.Default.Equals(this.IsSecret, right.IsSecret);
             }
 
             return retVal;

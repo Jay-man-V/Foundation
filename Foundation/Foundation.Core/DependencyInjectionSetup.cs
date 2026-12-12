@@ -249,7 +249,7 @@ namespace Foundation.Core
                                 typeFullNameCheck)
                             {
 #if (DEBUG)
-                                Debug.WriteLine($"Service Type: {interfaceType}. Implementation Type: {implementationType}");
+                                //Debug.WriteLine($"Service Type: {interfaceType}. Implementation Type: {implementationType}");
 #endif
                                 if (!AddedTypes.Exists(at => at == implementationType))
                                 {

@@ -75,5 +75,13 @@ namespace Foundation.Resources.Constants.DataColumns
         /// The encrypted.
         /// </value>
         public static String IsEncrypted => "IsEncrypted";
+
+        /// <summary>
+        /// Gets whether the value is a secret.
+        /// </summary>
+        /// <value>
+        /// The secret.
+        /// </value>
+        public static String IsSecret => "IsSecret";
     }
 }

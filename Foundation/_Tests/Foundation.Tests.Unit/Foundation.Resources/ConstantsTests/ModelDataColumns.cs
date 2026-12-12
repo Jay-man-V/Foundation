@@ -175,6 +175,7 @@ namespace Foundation.Tests.Unit.Foundation.Resources.ConstantsTests
             index++; Assert.That(FDC.ApplicationConfiguration.Key, Is.EqualTo(nameof(FDC.ApplicationConfiguration.Key)));
             index++; Assert.That(FDC.ApplicationConfiguration.Value, Is.EqualTo(nameof(FDC.ApplicationConfiguration.Value)));
             index++; Assert.That(FDC.ApplicationConfiguration.IsEncrypted, Is.EqualTo(nameof(FDC.ApplicationConfiguration.IsEncrypted)));
+            index++; Assert.That(FDC.ApplicationConfiguration.IsSecret, Is.EqualTo(nameof(FDC.ApplicationConfiguration.IsSecret)));
 
             Assert.That(propertyInfos.Length, Is.EqualTo(index));
         }

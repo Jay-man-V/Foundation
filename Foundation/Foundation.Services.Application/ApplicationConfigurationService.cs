@@ -21,21 +21,24 @@ namespace Foundation.Services.Application
         /// </summary>
         /// <param name="core">The Foundation Core Service.</param>
         /// <param name="repository">The data access.</param>
+        /// <param name="secretProviderService">The secret provider service</param>
         /// <param name="encryptionService">The encryption service</param>
         public ApplicationConfigurationService
         (
             ICore core,
             IApplicationConfigurationRepository repository,
+            ISecretProviderService secretProviderService,
             IEncryptionService encryptionService
         ) : 
             base
             (
             )
         {
-            LoggingHelpers.TraceCallEnter(core, repository, encryptionService);
+            LoggingHelpers.TraceCallEnter(core, repository, secretProviderService, encryptionService);
 
             Core = core;
             Repository = repository;
+            SecretProviderService = secretProviderService;
             EncryptionService = encryptionService;
 
             LoggingHelpers.TraceCallReturn();
@@ -43,7 +46,8 @@ namespace Foundation.Services.Application
 
         private ICore Core { get; }
         private IApplicationConfigurationRepository Repository { get; }
-        internal IEncryptionService EncryptionService { get; }
+        private ISecretProviderService SecretProviderService { get; }
+        private IEncryptionService EncryptionService { get; }
 
         /// <inheritdoc cref="IApplicationConfigurationService.UserDataPath"/>
         public String UserDataPath
@@ -123,6 +127,11 @@ namespace Foundation.Services.Application
                 throw new NullValueException(errorMessage);
             }
 
+            if (applicationConfiguration.IsSecret)
+            {
+                loadedValue = SecretProviderService.GetSecretString(applicationId, loadedValue);
+            }
+
             if (applicationConfiguration.IsEncrypted)
             {
                 loadedValue = EncryptionService.DecryptData(key, loadedValue);
@@ -140,25 +149,16 @@ namespace Foundation.Services.Application
         {
             LoggingHelpers.TraceCallEnter(applicationId, userProfile, key, defaultValue);
 
-            IApplicationConfiguration? applicationConfiguration = Repository.Get(applicationId, userProfile, key);
-
             TValue retVal = defaultValue;
 
-            if (applicationConfiguration is not { Value: not null })
+            try
+            {
+                retVal = Get<TValue>(applicationId, userProfile, key);
+            }
+            catch (NullValueException nve)
             {
                 String message = $"Configuration value with Key '{key}' for application id '{applicationId.TheAppId}' not found, using default value '{defaultValue}'";
                 LoggingHelpers.LogWarningMessage(message);
-            }
-            else
-            {
-                String? loadedValue = applicationConfiguration.Value.ToString();
-
-                if (applicationConfiguration.IsEncrypted)
-                {
-                    loadedValue = EncryptionService.DecryptData(key, loadedValue!); // Null check is above
-                }
-
-                retVal = SerialisationHelpers.Deserialise<TValue>(loadedValue);
             }
 
             LoggingHelpers.TraceCallReturn(retVal);

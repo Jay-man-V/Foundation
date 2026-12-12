@@ -39,24 +39,24 @@ namespace Foundation.Services.Application
         private ICore Core { get; }
         private ISecretProviderRepository SecretProviderRepository { get; }
 
-        /// <inheritdoc cref="ISecretProviderService.GetSecretString(String, String)"/>
-        public String GetSecretString(String applicationCode, String secretName)
+        /// <inheritdoc cref="ISecretProviderService.GetSecretString(AppId, String)"/>
+        public String GetSecretString(AppId applicationId, String secretName)
         {
-            LoggingHelpers.TraceCallEnter(applicationCode, secretName);
+            LoggingHelpers.TraceCallEnter(applicationId, secretName);
 
-            String retVal = SecretProviderRepository.GetSecretString(applicationCode, secretName);
+            String retVal = SecretProviderRepository.GetSecretString(applicationId, secretName);
 
             LoggingHelpers.TraceCallReturn($"{nameof(retVal)} not logged");
 
             return retVal;
         }
 
-        /// <inheritdoc cref="ISecretProviderService.GetSecretBytes(String, String)"/>
-        public Byte[] GetSecretBytes(String applicationCode, String secretName)
+        /// <inheritdoc cref="ISecretProviderService.GetSecretBytes(AppId, String)"/>
+        public Byte[] GetSecretBytes(AppId applicationId, String secretName)
         {
-            LoggingHelpers.TraceCallEnter(applicationCode, secretName);
+            LoggingHelpers.TraceCallEnter(applicationId, secretName);
 
-            Byte[] retVal = SecretProviderRepository.GetSecretBytes(applicationCode, secretName);
+            Byte[] retVal = SecretProviderRepository.GetSecretBytes(applicationId, secretName);
 
             LoggingHelpers.TraceCallReturn($"{nameof(retVal)} not logged");
 

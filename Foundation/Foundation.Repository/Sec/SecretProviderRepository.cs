@@ -51,10 +51,10 @@ namespace Foundation.Repository.Sec
         private IDateTimeService DateTimeService { get; }
         private ISecretDataProvider SecretDataProvider { get; }
 
-        /// <inheritdoc cref="ISecretProviderRepository.GetSecretString(String, String)"/>
-        public String GetSecretString(String applicationCode, String secretName)
+        /// <inheritdoc cref="ISecretProviderRepository.GetSecretString(AppId, String)"/>
+        public String GetSecretString(AppId applicationId, String secretName)
         {
-            LoggingHelpers.TraceCallEnter(applicationCode, secretName);
+            LoggingHelpers.TraceCallEnter(applicationId, secretName);
 
             String retVal = "<Not implemented>";
 
@@ -63,10 +63,10 @@ namespace Foundation.Repository.Sec
             return retVal;
         }
 
-        /// <inheritdoc cref="ISecretProviderRepository.GetSecretBytes(String, String)"/>
-        public Byte[] GetSecretBytes(String applicationCode, String secretName)
+        /// <inheritdoc cref="ISecretProviderRepository.GetSecretBytes(AppId, String)"/>
+        public Byte[] GetSecretBytes(AppId applicationId, String secretName)
         {
-            LoggingHelpers.TraceCallEnter(applicationCode, secretName);
+            LoggingHelpers.TraceCallEnter(applicationId, secretName);
 
             Byte[] retVal = [0];
 

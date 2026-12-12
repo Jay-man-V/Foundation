@@ -182,6 +182,11 @@ namespace Foundation.BusinessProcess.Core
             gridColumnDefinition.FalseValue = String.Empty;
             retVal.Add(gridColumnDefinition);
 
+            gridColumnDefinition = new GridColumnDefinition(110, FDC.ApplicationConfiguration.IsSecret, "Is secret?", typeof(Boolean));
+            gridColumnDefinition.TrueValue = "Y";
+            gridColumnDefinition.FalseValue = String.Empty;
+            retVal.Add(gridColumnDefinition);
+
             LoggingHelpers.TraceCallReturn(retVal);
 
             return retVal;
