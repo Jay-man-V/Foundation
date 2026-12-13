@@ -126,11 +126,9 @@ namespace Foundation.Tests.Unit.Foundation.Services.Application
             String folderPath = $@".ExpectedResults\baseFolder\{Guid.NewGuid()}";
             DirectoryInfo directoryInfo = Directory.CreateDirectory(folderPath);
 
-            DirectorySecurity directorySecurity = directoryInfo.GetAccessControl();
-            directorySecurity = RemoveSecurity(directorySecurity);
-            directoryInfo.SetAccessControl(directorySecurity);
+            RemoveSecurity(directoryInfo);
 
-            String errorMessage = $"Access denied: Cannot write to the folder: '{folderPath}'.";
+            String errorMessage = $"Access denied: Cannot get permissions for the folder: '{folderPath}'.";
             UnauthorizedAccessException actualException = Assert.Throws<UnauthorizedAccessException>(() =>
             {
                 TheService!.EnsureCanWriteToFolderPath(folderPath);
@@ -169,11 +167,9 @@ namespace Foundation.Tests.Unit.Foundation.Services.Application
             String folderPath = $@".ExpectedResults\baseFolder\{Guid.NewGuid()}";
             DirectoryInfo directoryInfo = Directory.CreateDirectory(folderPath);
 
-            DirectorySecurity directorySecurity = directoryInfo.GetAccessControl();
-            directorySecurity = RemoveSecurity(directorySecurity);
-            directoryInfo.SetAccessControl(directorySecurity);
+            RemoveSecurity(directoryInfo);
 
-            String errorMessage = $"Access denied: Cannot read from the folder: '{folderPath}'.";
+            String errorMessage = $"Access denied: Cannot get permissions for the folder: '{folderPath}'.";
             UnauthorizedAccessException actualException = Assert.Throws<UnauthorizedAccessException>(() =>
             {
                 TheService!.EnsureCanReadFromFolderPath(folderPath);
@@ -181,23 +177,32 @@ namespace Foundation.Tests.Unit.Foundation.Services.Application
 
             Assert.That(actualException, Is.Not.EqualTo(null));
             Assert.That(actualException.Message, Is.EqualTo(errorMessage));
-
-            Directory.Delete(folderPath);
         }
 
-        private DirectorySecurity RemoveSecurity(DirectorySecurity directorySecurity)
+        private void RemoveSecurity(DirectoryInfo directoryInfo)
         {
             const Boolean includeExplicit = true;
             const Boolean includeInherited = true;
-            Type targetType = typeof(System.Security.Principal.NTAccount);
 
+            DirectorySecurity directorySecurity = directoryInfo.GetAccessControl();
+
+            directorySecurity.SetAccessRuleProtection(true, false);
+
+            Type ntAccount = typeof(System.Security.Principal.NTAccount);
+            AuthorizationRuleCollection userRules = directorySecurity.GetAccessRules(includeExplicit, includeInherited, ntAccount);
+            foreach (FileSystemAccessRule rule in userRules)
+            {
+                directorySecurity.RemoveAccessRule(rule);
+            }
+
+            Type targetType = typeof(System.Security.Principal.SecurityIdentifier);
             AuthorizationRuleCollection rules = directorySecurity.GetAccessRules(includeExplicit, includeInherited, targetType);
             foreach (FileSystemAccessRule rule in rules)
             {
                 directorySecurity.RemoveAccessRule(rule);
             }
 
-            return directorySecurity;
+            directoryInfo.SetAccessControl(directorySecurity);
         }
 
         [TestCase]
