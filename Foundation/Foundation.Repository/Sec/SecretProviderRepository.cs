@@ -6,7 +6,6 @@
 
 using Foundation.Common;
 using Foundation.Interfaces;
-using Foundation.Interfaces.Repository.Sec;
 
 namespace Foundation.Repository.Sec
 {
@@ -15,7 +14,7 @@ namespace Foundation.Repository.Sec
     /// </summary>
     /// <see cref="ISecretProviderRepository" />
     [DependencyInjectionTransient]
-    public class SecretProviderRepository : ISecretProviderRepository
+    public class SecretProviderRepository : ISecretProviderRepository, IDisposable
     {
         /// <summary>
         /// Initialises a new instance of the <see cref="RoleRepository"/> class.
@@ -50,6 +49,12 @@ namespace Foundation.Repository.Sec
         private ISystemConfigurationService SystemConfigurationService { get; }
         private IDateTimeService DateTimeService { get; }
         private ISecretDataProvider SecretDataProvider { get; }
+
+        /// <inheritdoc cref="IDisposable.Dispose()"/>
+        public void Dispose()
+        {
+            // TODO release managed resources here
+        }
 
         /// <inheritdoc cref="ISecretProviderRepository.GetSecretString(AppId, String)"/>
         public String GetSecretString(AppId applicationId, String secretName)

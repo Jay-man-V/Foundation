@@ -4,6 +4,8 @@
 // </copyright>
 //-----------------------------------------------------------------------
 
+using System.Security.Principal;
+
 using Foundation.Interfaces;
 using Foundation.Services.Application;
 
@@ -26,6 +28,10 @@ namespace Foundation.Tests.Unit.Foundation.Services.Application
             String[] arguments = service.Arguments;
             Assert.That(arguments, Is.Not.EqualTo(null));
 
+            service.RootLogId = new LogId(123);
+            Assert.That(service.RootLogId, Is.Not.EqualTo(null));
+            Assert.That(service.RootLogId, Is.EqualTo(new LogId(123)));
+
             String standardCountryCode = service.StandardCountryCode;
             Assert.That(standardCountryCode, Is.Not.EqualTo(null));
             Assert.That(standardCountryCode, Is.EqualTo("GB"));
@@ -45,6 +51,10 @@ namespace Foundation.Tests.Unit.Foundation.Services.Application
             String machineName = service.MachineName;
             Assert.That(machineName, Is.Not.EqualTo(null));
             Assert.That(machineName, Is.EqualTo(Environment.MachineName));
+
+            String securityIdentifier = service.SecurityIdentifier;
+            Assert.That(securityIdentifier, Is.Not.EqualTo(null));
+            Assert.That(securityIdentifier, Is.EqualTo(WindowsIdentity.GetCurrent().User!.Value));
         }
     }
 }

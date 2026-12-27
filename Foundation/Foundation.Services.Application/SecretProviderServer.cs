@@ -6,7 +6,6 @@
 
 using Foundation.Common;
 using Foundation.Interfaces;
-using Foundation.Interfaces.Repository.Sec;
 
 namespace Foundation.Services.Application
 {
@@ -17,26 +16,22 @@ namespace Foundation.Services.Application
         /// <summary>
         /// Initialises a new instance of the <see cref="SecretProviderService"/> class.
         /// </summary>
-        /// <param name="core"></param>
         /// <param name="secretProviderRepository"></param>
         public SecretProviderService
         (
-            ICore core,
             ISecretProviderRepository secretProviderRepository
         ) :
             base
             (
             )
         {
-            LoggingHelpers.TraceCallEnter(core);
+            LoggingHelpers.TraceCallEnter(secretProviderRepository);
 
-            Core = core;
             SecretProviderRepository = secretProviderRepository;
 
             LoggingHelpers.TraceCallReturn();
         }
 
-        private ICore Core { get; }
         private ISecretProviderRepository SecretProviderRepository { get; }
 
         /// <inheritdoc cref="ISecretProviderService.GetSecretString(AppId, String)"/>

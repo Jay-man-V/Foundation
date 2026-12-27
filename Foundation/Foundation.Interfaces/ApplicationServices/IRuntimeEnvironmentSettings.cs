@@ -14,6 +14,12 @@ namespace Foundation.Interfaces
     public interface IRunTimeEnvironmentSettings
     {
         /// <summary>
+        /// The root log identifier.
+        /// Application startup log entry is created with this identifier and all subsequent log entries are linked to this root log entry.
+        /// </summary>
+        LogId RootLogId { get; set; }
+
+        /// <summary>
         /// The command line arguments provided to start the application
         /// </summary>
         String[] Arguments { get; }

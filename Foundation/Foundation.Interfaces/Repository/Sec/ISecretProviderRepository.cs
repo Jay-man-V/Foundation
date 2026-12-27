@@ -4,12 +4,12 @@
 // </copyright>
 //-----------------------------------------------------------------------
 
-namespace Foundation.Interfaces.Repository.Sec
+namespace Foundation.Interfaces
 {
     /// <summary>
     /// Defines the behaviour of the Secret Provider Repository
     /// </summary>
-    public interface ISecretProviderRepository
+    public interface ISecretProviderRepository : IDisposable
     {
         /// <summary>
         /// Retrieves a secret by its name and application id
