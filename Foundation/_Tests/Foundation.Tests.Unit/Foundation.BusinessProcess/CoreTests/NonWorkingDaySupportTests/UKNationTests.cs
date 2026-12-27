@@ -4,7 +4,7 @@
 // </copyright>
 //-----------------------------------------------------------------------
 
-using Foundation.BusinessProcess.Core.NonWorkingDaySupport;
+using Foundation.Interfaces.BusinessProcess.Core.NonWorkingDaySupport;
 
 using Foundation.Tests.Unit.BaseClasses;
 

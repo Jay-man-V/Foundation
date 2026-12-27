@@ -25,7 +25,6 @@ namespace Foundation.ViewModels.Core
         /// <param name="wpfApplicationObjects">The wpf application objects collection.</param>
         /// <param name="fileApi">The file service.</param>
         /// <param name="nonWorkingDayProcess">The nonworking day process.</param>
-        /// <param name="countryProcess">The country process.</param>
         public NonWorkingDayViewModel
         (
             ICore core,
@@ -33,8 +32,7 @@ namespace Foundation.ViewModels.Core
             IDateTimeService dateTimeService,
             IWpfApplicationObjects wpfApplicationObjects,
             IFileApi fileApi,
-            INonWorkingDayProcess nonWorkingDayProcess,
-            ICountryProcess countryProcess
+            INonWorkingDayProcess nonWorkingDayProcess
         ) :
             base
             (
@@ -46,9 +44,8 @@ namespace Foundation.ViewModels.Core
                 nonWorkingDayProcess
             )
         {
-            LoggingHelpers.TraceCallEnter(core, runTimeEnvironmentSettings, dateTimeService, wpfApplicationObjects, fileApi, nonWorkingDayProcess, countryProcess);
+            LoggingHelpers.TraceCallEnter(core, runTimeEnvironmentSettings, dateTimeService, wpfApplicationObjects, fileApi, nonWorkingDayProcess);
 
-            CountryProcess = countryProcess;
             NonWorkingDayProcess = nonWorkingDayProcess;
 
             AllNonWorkingDays = [];
@@ -58,14 +55,6 @@ namespace Foundation.ViewModels.Core
 
             LoggingHelpers.TraceCallReturn();
         }
-
-        /// <summary>
-        /// Gets or sets the country process.
-        /// </summary>
-        /// <value>
-        /// The country process.
-        /// </value>
-        private ICountryProcess CountryProcess { get; }
 
         /// <summary>
         /// Gets the non-working day process.
@@ -205,17 +194,16 @@ namespace Foundation.ViewModels.Core
         {
             LoggingHelpers.TraceCallEnter();
 
-            Boolean isSystemSupport = false;
-            Boolean isCountrySelected = false;
+            Boolean retVal = false;
+
             if (Filter1SelectedItem is ICountry country)
             {
-                isSystemSupport = Core.CurrentLoggedOnUser.IsSystemSupport;
-                isCountrySelected = country.Id != CountryProcess.AllId;
+                retVal = NonWorkingDayProcess.CanUpdateNonWorkingDays(country);
             }
 
-            LoggingHelpers.TraceCallReturn();
+            LoggingHelpers.TraceCallReturn(retVal);
 
-            return isCountrySelected && isSystemSupport;
+            return retVal;
         }
     }
 }

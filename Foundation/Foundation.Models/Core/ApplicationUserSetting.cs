@@ -1,0 +1,154 @@
+﻿//-----------------------------------------------------------------------
+// <copyright file="ApplicationUserSetting.cs" company="JDV Software Ltd">
+//     Copyright (c) JDV Software Ltd. All rights reserved.
+// </copyright>
+//-----------------------------------------------------------------------
+
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+using Foundation.Common;
+using Foundation.Interfaces;
+
+using FDC = Foundation.Resources.Constants.DataColumns;
+
+namespace Foundation.Models.Core
+{
+    /// <summary>
+    /// Application User Setting class
+    /// </summary>
+    /// <seealso cref="FoundationModel" />
+    /// <seealso cref="IApplicationUserSetting" />
+    [DependencyInjectionTransient]
+    public class ApplicationUserSetting : FoundationModel, IApplicationUserSetting, IEquatable<IApplicationUserSetting>, IEquatable<ApplicationUserSetting>
+    {
+        private AppId _applicationId;
+        private String _key = String.Empty;
+        private Object? _value;
+
+        /// <inheritdoc cref="IApplicationUserSetting.ApplicationId"/>
+        [Column(nameof(FDC.ApplicationUserSetting.ApplicationId))]
+        [RequiredAppId]
+        public AppId ApplicationId
+        {
+            get => this._applicationId;
+            set => this.SetPropertyValue(ref _applicationId, value);
+        }
+
+        /// <inheritdoc cref="ApplicationUserSetting.Key"/>
+        [Column(nameof(FDC.ApplicationUserSetting.Key))]
+        [MaxLength(FDC.ApplicationUserSetting.Lengths.Key)]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Key must be provided")]
+        public String Key
+        {
+            get => this._key;
+            set => this.SetPropertyValue(ref _key, value, FDC.ApplicationUserSetting.Lengths.Key);
+        }
+
+        /// <inheritdoc cref="ApplicationUserSetting.Value"/>
+        [Column(nameof(FDC.ApplicationUserSetting.Value))]
+        [MaxLength(FDC.ApplicationUserSetting.Lengths.Value)]
+        public Object? Value
+        {
+            get => this._value;
+            set => this.SetPropertyValue(ref _value, value, FDC.ApplicationUserSetting.Lengths.Value);
+        }
+
+        /// <inheritdoc cref="IFoundationModel.GetPropertyValue(String)"/>
+        public override Object? GetPropertyValue(String propertyName)
+        {
+            Object? retVal = base.GetPropertyValue(propertyName);
+
+            switch (propertyName)
+            {
+                case nameof(ApplicationId): retVal = ApplicationId; break;
+                case nameof(Key): retVal = Key; break;
+                case nameof(Value): retVal = Value; break;
+            }
+
+            return retVal;
+        }
+
+        /// <inheritdoc cref="ICloneable.Clone()"/>
+        public override Object Clone()
+        {
+            ApplicationUserSetting retVal = (ApplicationUserSetting)base.Clone();
+            retVal.Initialising = true;
+
+            retVal._applicationId = this._applicationId;
+            retVal._key = this._key;
+            retVal._value = this._value;
+
+            retVal.Initialising = false;
+
+            return retVal;
+        }
+
+        /// <inheritdoc cref="IEquatable{TModel}.Equals(TModel)"/>
+        public Boolean Equals(IApplicationUserSetting? other)
+        {
+            Boolean retVal = InternalEquals(other);
+
+            return retVal;
+        }
+
+        /// <inheritdoc cref="IEquatable{TModel}.Equals(TModel)"/>
+        public Boolean Equals(ApplicationUserSetting? other)
+        {
+            Boolean retVal = InternalEquals(other);
+
+            return retVal;
+        }
+
+        /// <inheritdoc cref="Object.Equals(Object)"/>
+        public override Boolean Equals(Object? obj)
+        {
+            Boolean retVal = false;
+            if (obj is IApplicationUserSetting applicationUserSetting)
+            {
+                retVal = InternalEquals(applicationUserSetting);
+            }
+
+            return retVal;
+        }
+
+        /// <inheritdoc cref="Object.GetHashCode"/>
+        public override Int32 GetHashCode()
+        {
+            Int32 constant = -1521134295;
+            Int32 hashCode = base.GetHashCode();
+
+            unchecked
+            {
+                hashCode = hashCode * constant + EqualityComparer<AppId>.Default.GetHashCode(ApplicationId);
+                hashCode = hashCode * constant + EqualityComparer<String>.Default.GetHashCode(Key);
+
+                if (Value != null)
+                {
+                    hashCode = hashCode * constant + EqualityComparer<Object>.Default.GetHashCode(Value);
+                }
+            }
+
+            return hashCode;
+        }
+
+        /// <summary>
+        /// Compares the given object with this object for equality.
+        /// </summary>
+        /// <param name="right">The right object.</param>
+        /// <returns></returns>
+        private Boolean InternalEquals(IApplicationUserSetting? right)
+        {
+            Boolean retVal = base.InternalEquals(right);
+
+            if (right != null)
+            {
+                retVal &= EqualityComparer<AppId>.Default.Equals(this.ApplicationId, right.ApplicationId);
+                retVal &= EqualityComparer<String>.Default.Equals(this.Key, right.Key);
+                retVal &= EqualityComparer<Object>.Default.Equals(this.Value, right.Value);
+            }
+
+            return retVal;
+        }
+    }
+}

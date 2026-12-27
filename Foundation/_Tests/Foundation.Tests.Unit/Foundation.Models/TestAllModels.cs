@@ -64,6 +64,7 @@ namespace Foundation.Tests.Unit.Foundation.Models
             Assert.That(modelTypes[index++].Name, Is.EqualTo(nameof(FModels.Sec.EnumModels.ApplicationRole)));
             Assert.That(modelTypes[index++].Name, Is.EqualTo(nameof(FModels.Sec.ApplicationType)));
             Assert.That(modelTypes[index++].Name, Is.EqualTo(nameof(FModels.Sec.ApplicationUserRole)));
+            Assert.That(modelTypes[index++].Name, Is.EqualTo(nameof(FModels.Core.ApplicationUserSetting)));
             Assert.That(modelTypes[index++].Name, Is.EqualTo(nameof(FModels.Core.EnumModels.ApprovalStatus)));
             Assert.That(modelTypes[index++].Name, Is.EqualTo(nameof(FModels.Core.EnumModels.ConfigurationScope)));
             Assert.That(modelTypes[index++].Name, Is.EqualTo(nameof(FModels.Core.ContactDetail)));

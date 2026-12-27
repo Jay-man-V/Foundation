@@ -9,7 +9,7 @@ using System.IO;
 
 using Newtonsoft.Json;
 
-using Foundation.BusinessProcess.Core.NonWorkingDaySupport;
+using Foundation.Interfaces.BusinessProcess.Core.NonWorkingDaySupport;
 using Foundation.Resources;
 
 using Foundation.Tests.Unit.BaseClasses;

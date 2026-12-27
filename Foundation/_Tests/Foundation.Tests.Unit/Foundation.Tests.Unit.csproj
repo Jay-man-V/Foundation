@@ -96,6 +96,7 @@
     <Compile Include="Foundation.ViewModels\.BaseClasses\GenericDataGridViewModelUnitTestsBase.cs" />
     <Compile Include="Foundation.ViewModels\.BaseClasses\ViewModelTests.cs" />
     <Compile Include="Foundation.ViewModels\.BaseClasses\ViewModelUnitTestsBase.cs" />
+    <Compile Include="Foundation.ViewModels\CoreTests\ApplicationUserSettingViewModelTests.cs" />
     <Compile Include="Foundation.ViewModels\CoreTests\ApplicationConfigurationViewModelTests.cs" />
     <Compile Include="Foundation.ViewModels\CoreTests\ContactDetailViewModelTests.cs" />
     <Compile Include="Foundation.ViewModels\CoreTests\ContractViewModelTests.cs" />

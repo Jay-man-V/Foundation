@@ -8,7 +8,7 @@ using System.Globalization;
 
 using Newtonsoft.Json;
 
-namespace Foundation.BusinessProcess.Core.NonWorkingDaySupport
+namespace Foundation.Interfaces.BusinessProcess.Core.NonWorkingDaySupport
 {
     /// <summary>
     /// Defines the Bank Holiday Event

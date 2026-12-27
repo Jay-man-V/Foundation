@@ -38,6 +38,11 @@ namespace JDV.CustomerContact.Client
         /// <value>The view model.</value>
         private static IMainWindowViewModel? ViewModel { get; set; }
 
+        private ILoggingService? LoggingService { get; set; }
+
+        private IRunTimeEnvironmentSettings? RunTimeEnvironmentSettings { get; set; }
+
+
         /// <summary>
         /// Raises the <see cref="E:System.Windows.Application.Startup">Startup</see> event.
         /// </summary>
@@ -68,17 +73,20 @@ namespace JDV.CustomerContact.Client
                 DefaultValue = FindResource(typeof(Control))
             });
 
-            LoggingHelpers.TraceMessage("Initialising");
 
             // Initialize the splash screen and set it as the application main window
-            IRunTimeEnvironmentSettings runTimeEnvironmentSettings = CoreInstance.IoC.Get<IRunTimeEnvironmentSettings>();
+            RunTimeEnvironmentSettings = CoreInstance.IoC.Get<IRunTimeEnvironmentSettings>();
             IDateTimeService dateTimeService = CoreInstance.IoC.Get<IDateTimeService>();
             IWpfApplicationObjects wpfApplicationObjects = CoreInstance.IoC.Get<IWpfApplicationObjects>();
+            LoggingService = CoreInstance.IoC.Get<ILoggingService>();
+
+            LoggingHelpers.LogInformationMessage("Application initialising...");
+            RunTimeEnvironmentSettings.RootLogId = LoggingService.CreateLogEntry(new LogId(0), "Application", "Application Startup", "Application initialising...", LogSeverity.Information, "Initialising");
 
             AboutSplashScreenForm splashScreen = new AboutSplashScreenForm();
             this.MainWindow = splashScreen;
             const Boolean isSplashScreen = true;
-            AboutSplashScreenFormViewModel splashScreenViewModel = new AboutSplashScreenFormViewModel(CoreInstance, runTimeEnvironmentSettings, dateTimeService, wpfApplicationObjects, isSplashScreen);
+            AboutSplashScreenFormViewModel splashScreenViewModel = new AboutSplashScreenFormViewModel(CoreInstance, RunTimeEnvironmentSettings, dateTimeService, wpfApplicationObjects, isSplashScreen);
             ////IAboutSplashScreenFormViewModel splashScreenViewModel = Core.Core.Instance.Container.Get<AboutSplashScreenFormViewModel>(isSplashScreen);
 
             splashScreen.DataContext = splashScreenViewModel;
@@ -123,6 +131,9 @@ namespace JDV.CustomerContact.Client
                 });
             });
 
+            LoggingHelpers.LogInformationMessage("Application initialised");
+            RunTimeEnvironmentSettings.RootLogId = LoggingService.CreateLogEntry(new LogId(0), "Application", "Application Startup", "Application initialised", LogSeverity.Information, "Initialised");
+
             LoggingHelpers.TraceCallReturn();
         }
 
@@ -131,6 +142,14 @@ namespace JDV.CustomerContact.Client
             base.OnExit(e);
 
             e.ApplicationExitCode = 0;
+
+            LoggingService.CreateLogEntry(RunTimeEnvironmentSettings.RootLogId, "Application", "Application Shutdown", "Application shutting down...", LogSeverity.Information, "Shutting down");
+            LoggingHelpers.LogInformationMessage("Application shutting down...");
+
+            // Shutdown the application and log
+
+            LoggingHelpers.LogInformationMessage("Application shut down");
+            LoggingService.CreateLogEntry(RunTimeEnvironmentSettings.RootLogId, "Application", "Application Shutdown", "Application shut down", LogSeverity.Information, "Shut down");
         }
 
         /// <summary>

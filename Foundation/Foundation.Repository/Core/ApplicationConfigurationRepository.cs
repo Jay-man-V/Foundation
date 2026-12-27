@@ -15,7 +15,7 @@ using FDC = Foundation.Resources.Constants.DataColumns;
 namespace Foundation.Repository.Core
 {
     /// <summary>
-    /// Defines the Configuration Scope Repository class
+    /// Defines the Application Configuration Repository class
     /// </summary>
     /// <see cref="IApplicationConfiguration" />
     [DependencyInjectionTransient]

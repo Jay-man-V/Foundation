@@ -12,7 +12,7 @@ using Foundation.Interfaces;
 namespace Foundation.ViewModels.Core
 {
     /// <summary>
-    /// The User Interface interaction logic for Approval Status maintenance
+    /// The User Interface interaction logic for Application Configuration maintenance
     /// </summary>
     /// <seealso cref="GenericDataGridViewModel{IApplicationConfiguration}" />
     [DependencyInjectionTransient]

@@ -71,6 +71,14 @@ namespace Foundation.Resources.Constants.DataColumns
         public static String ApplicationConfiguration => "[core].[ApplicationConfiguration]";
 
         /// <summary>
+        /// Gets the application user setting.
+        /// </summary>
+        /// <value>
+        /// The application user setting.
+        /// </value>
+        public static String ApplicationUserSetting => "[core].[ApplicationUserSetting]";
+
+        /// <summary>
         /// Gets the approval status.
         /// </summary>
         /// <value>

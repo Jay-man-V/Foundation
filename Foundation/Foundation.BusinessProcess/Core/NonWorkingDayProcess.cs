@@ -5,12 +5,13 @@
 //-----------------------------------------------------------------------
 
 using System.Drawing;
+using System.Globalization;
 
 using Newtonsoft.Json;
 
-using Foundation.BusinessProcess.Core.NonWorkingDaySupport;
 using Foundation.Common;
 using Foundation.Interfaces;
+using Foundation.Interfaces.BusinessProcess.Core.NonWorkingDaySupport;
 using Foundation.Resources;
 
 using FDC = Foundation.Resources.Constants.DataColumns;
@@ -165,7 +166,7 @@ namespace Foundation.BusinessProcess.Core
             };
             retVal.Add(gridColumnDefinition);
 
-            gridColumnDefinition = new GridColumnDefinition(115, FDC.NonWorkingDay.Date, "Date", typeof(DateTime))
+            gridColumnDefinition = new GridColumnDefinition(155, FDC.NonWorkingDay.Date, "Date", typeof(DateTime))
             {
                 DotNetFormat = Formats.DotNet.DateOnlyWithDoW
             };
@@ -177,6 +178,26 @@ namespace Foundation.BusinessProcess.Core
 
             gridColumnDefinition = new GridColumnDefinition(400, FDC.NonWorkingDay.Notes, "Notes", typeof(String));
             retVal.Add(gridColumnDefinition);
+
+            LoggingHelpers.TraceCallReturn(retVal);
+
+            return retVal;
+        }
+
+        /// <inheritdoc cref="INonWorkingDayProcess.CanUpdateNonWorkingDays(ICountry?)" />
+        public Boolean CanUpdateNonWorkingDays(ICountry? country)
+        {
+            LoggingHelpers.TraceCallEnter();
+
+            Boolean isSystemSupport = false;
+            Boolean isCountrySelected = false;
+            if (country is not null)
+            {
+                isSystemSupport = Core.CurrentLoggedOnUser.IsSystemSupport;
+                isCountrySelected = country.Id != CountryProcess.AllId;
+            }
+
+            Boolean retVal = isCountrySelected && isSystemSupport;
 
             LoggingHelpers.TraceCallReturn(retVal);
 
@@ -248,7 +269,7 @@ namespace Foundation.BusinessProcess.Core
 
             List<String> retVal;
 
-            IEnumerable<String> years = nonWorkingDays.Select(nwd => nwd.Date.ToString("yyyy"));
+            IEnumerable<String> years = nonWorkingDays.Select(nwd => nwd.Date.ToString("yyyy", CultureInfo.InvariantCulture));
             retVal = years.Distinct().ToList();
             retVal = retVal.OrderByDescending(y => y).ToList();
 
@@ -282,9 +303,7 @@ namespace Foundation.BusinessProcess.Core
         {
             LoggingHelpers.TraceCallEnter(country);
 
-            const String keyName = "service.holidays.national.uk.url";
-
-            String sourceUrl = ApplicationConfigurationService.Get<String>(Core.ApplicationId, Core.CurrentLoggedOnUser.UserProfile, keyName);
+            String sourceUrl = ApplicationConfigurationService.Get<String>(Core.ApplicationId, Core.CurrentLoggedOnUser.UserProfile, ApplicationConfigurationKeys.ServiceHolidaysNationalUkUrl);
             IFileTransferSettings fileTransferSettings = new FileTransferSettings
             {
                 FileTransferMethod = FileTransferMethod.Http,
@@ -293,40 +312,7 @@ namespace Foundation.BusinessProcess.Core
             String jsonData = HttpWebApi.DownloadString(fileTransferSettings);
             RootObject? rootObject = JsonConvert.DeserializeObject<RootObject>(jsonData);
 
-            UpdateBankHolidayCalendar(country, rootObject);
-
-            LoggingHelpers.TraceCallReturn();
-        }
-
-        /// <summary>
-        /// Updates Bank Holiday calendar
-        /// </summary>
-        /// <param name="country"></param>
-        /// <param name="bankHolidaysData"></param>
-        private void UpdateBankHolidayCalendar(ICountry country, RootObject? bankHolidaysData)
-        {
-            LoggingHelpers.TraceCallEnter(country, bankHolidaysData);
-
-            if (bankHolidaysData is { EnglandAndWales: not null })
-            {
-                foreach (BankHolidayEvent holidayEvent in bankHolidaysData.EnglandAndWales.Events)
-                {
-                    INonWorkingDay? nonWorkingDay = EntityRepository.Get(country.Id, holidayEvent.BankHolidayDate);
-
-                    if (nonWorkingDay == null)
-                    {
-                        nonWorkingDay = Core.IoC.Get<INonWorkingDay>();
-                        nonWorkingDay.CountryId = country.Id;
-                        nonWorkingDay.Date = holidayEvent.BankHolidayDate;
-                        nonWorkingDay.Description = holidayEvent.Title;
-                        nonWorkingDay.Notes = holidayEvent.Notes;
-                        nonWorkingDay.ValidFrom = DefaultValidFromDateTime;
-                        nonWorkingDay.ValidTo = DefaultValidToDateTime;
-
-                        EntityRepository.Save(nonWorkingDay);
-                    }
-                }
-            }
+            EntityRepository.UpdateBankHolidayCalendar(country, rootObject);
 
             LoggingHelpers.TraceCallReturn();
         }

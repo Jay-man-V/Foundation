@@ -4,13 +4,13 @@
 // </copyright>
 //-----------------------------------------------------------------------
 
-using NSubstitute;
-
 using Foundation.BusinessProcess.Core;
 using Foundation.Common;
 using Foundation.Interfaces;
-
 using Foundation.Tests.Unit.Foundation.BusinessProcess.BaseClasses;
+
+using NSubstitute;
+using NSubstitute.ReturnsExtensions;
 
 using FDC = Foundation.Resources.Constants.DataColumns;
 using FModels = Foundation.Models.Core;
@@ -317,6 +317,83 @@ namespace Foundation.Tests.Unit.Foundation.BusinessProcess.CoreTests
 
             List<IApplicationConfiguration> filteredApplicationConfigurations2 = process.ApplyFilter(applicationConfigurations, configurationScope1, application1, userProfile2);
             Assert.That(filteredApplicationConfigurations2.Count, Is.EqualTo(2));
+        }
+
+        [TestCase]
+        public void Test_GetSetting()
+        {
+            IApplicationConfigurationProcess process = CreateBusinessProcess();
+
+            IApplication application1 = Substitute.For<IApplication>();
+            application1.Id = new AppId(1);
+
+            IUserProfile userProfile1 = Substitute.For<IUserProfile>();
+            userProfile1.Id = new EntityId(1);
+
+            IUserProfile userProfile2 = Substitute.For<IUserProfile>();
+            userProfile2.Id = new EntityId(2);
+
+            List<IApplicationConfiguration> applicationConfigurations =
+            [
+                CreateEntity(process, 1),
+                CreateEntity(process, 2),
+                CreateEntity(process, 3),
+                CreateEntity(process, 4),
+                CreateEntity(process, 5),
+            ];
+
+            applicationConfigurations[0].Id = new EntityId(0);
+            applicationConfigurations[0].ApplicationId = application1.Id;
+            applicationConfigurations[0].CreatedByUserProfileId = userProfile1.Id;
+            applicationConfigurations[0].Key = "Key1";
+
+            applicationConfigurations[1].Id = new EntityId(1);
+            applicationConfigurations[1].ApplicationId = application1.Id;
+            applicationConfigurations[1].CreatedByUserProfileId = userProfile2.Id;
+            applicationConfigurations[1].Key = "Key1";
+
+            applicationConfigurations[2].Id = new EntityId(2);
+            applicationConfigurations[2].ApplicationId = application1.Id;
+            applicationConfigurations[2].CreatedByUserProfileId = userProfile1.Id;
+            applicationConfigurations[2].Key = "Key2";
+
+            applicationConfigurations[3].Id = new EntityId(3);
+            applicationConfigurations[3].ApplicationId = application1.Id;
+            applicationConfigurations[3].CreatedByUserProfileId = userProfile2.Id;
+            applicationConfigurations[3].Key = "Key2";
+
+            applicationConfigurations[4].Id = new EntityId(4);
+            applicationConfigurations[4].ApplicationId = application1.Id;
+            applicationConfigurations[4].CreatedByUserProfileId = userProfile1.Id;
+            applicationConfigurations[4].Key = "Key3";
+
+            TheRepository!.Get(applicationConfigurations[0].Key).Returns(applicationConfigurations[0]);
+            TheRepository!.Get(applicationConfigurations[1].Key).Returns(applicationConfigurations[1]);
+            TheRepository!.Get(applicationConfigurations[2].Key).Returns(applicationConfigurations[2]);
+            TheRepository!.Get(applicationConfigurations[3].Key).Returns(applicationConfigurations[3]);
+            TheRepository!.Get(applicationConfigurations[4].Key).Returns(applicationConfigurations[4]);
+            TheRepository!.Get("Key4").ReturnsNull();
+
+            String keyName;
+
+            keyName = "Key1";
+            IApplicationConfiguration? loadedConfiguration1 = process.Get(keyName);
+            Assert.That(loadedConfiguration1, Is.Not.Null);
+            Assert.That(loadedConfiguration1.Key, Is.EqualTo(keyName));
+
+            keyName = "Key2";
+            IApplicationConfiguration? loadedConfiguration2 = process.Get(keyName);
+            Assert.That(loadedConfiguration2, Is.Not.Null);
+            Assert.That(loadedConfiguration2.Key, Is.EqualTo(keyName));
+
+            keyName = "Key3";
+            IApplicationConfiguration? loadedConfiguration3 = process.Get(keyName);
+            Assert.That(loadedConfiguration3, Is.Not.Null);
+            Assert.That(loadedConfiguration3.Key, Is.EqualTo(keyName));
+
+            keyName = "Key4";
+            IApplicationConfiguration? loadedConfiguration4 = process.Get(keyName);
+            Assert.That(loadedConfiguration4, Is.Null);
         }
     }
 }

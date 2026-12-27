@@ -6,7 +6,7 @@
 
 using Newtonsoft.Json;
 
-namespace Foundation.BusinessProcess.Core.NonWorkingDaySupport
+namespace Foundation.Interfaces.BusinessProcess.Core.NonWorkingDaySupport
 {
     /// <summary>
     /// Defines the Uk Nation behaviours

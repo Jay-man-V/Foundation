@@ -12,6 +12,15 @@ namespace Foundation.Interfaces
     public interface INonWorkingDayProcess : ICommonBusinessProcess<INonWorkingDay>
     {
         /// <summary>
+        /// Determines whether this instance [can update non-working days].
+        /// </summary>
+        /// <param name="country">The country for which to check update permissions</param>
+        /// <returns>
+        ///   <c>true</c> if this instance [can update non-working days]; otherwise, <c>false</c>.
+        /// </returns>
+        Boolean CanUpdateNonWorkingDays(ICountry? country);
+
+        /// <summary>
         /// Applies the given filter criteria (<paramref name="year"/> and <paramref name="description"/>) to the supplied
         /// <paramref name="nonWorkingDays"/> and returns the result
         /// </summary>

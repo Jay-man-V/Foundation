@@ -271,6 +271,37 @@ namespace Foundation.Tests.Unit.Foundation.BusinessProcess.CoreTests
             return retVal;
         }
 
+        [TestCase(false, true, true, -1)]
+        [TestCase(false, false, true, -1)]
+        [TestCase(false, true, false, -1)]
+        [TestCase(false, false, false, -1)]
+        [TestCase(true, true, true, 1)]
+        [TestCase(false, true, false, 1)]
+        [TestCase(false, false, true, 2)]
+        [TestCase(false, false, false, 3)]
+        public void Test_CanUpdate(Boolean expectedResult, Boolean createCountry, Boolean isSystemSupport, Int32 countryId)
+        {
+            IApplicationConfigurationService applicationConfigurationService = Substitute.For<IApplicationConfigurationService>();
+            ICountryProcess countryProcess = Substitute.For<ICountryProcess>();
+            IHttpApi httpWebApi = Substitute.For<IHttpApi>();
+
+            SetProperties(countryProcess);
+            CoreInstance.CurrentLoggedOnUser.Returns(Substitute.For<ICurrentUser>());
+            CoreInstance.CurrentLoggedOnUser.IsSystemSupport.Returns(isSystemSupport);
+
+            INonWorkingDayProcess process = new NonWorkingDayProcess(CoreInstance, RunTimeEnvironmentSettings, DateTimeService, LoggingService, TheRepository!, StatusRepository!, UserProfileRepository!, ReportGenerator!, applicationConfigurationService, countryProcess, httpWebApi);
+
+            ICountry? country = null;
+            if (createCountry)
+            {
+                country = Substitute.For<ICountry>();
+                country.Id = new EntityId(countryId);
+            }
+
+            Boolean result = process.CanUpdateNonWorkingDays(country);
+            Assert.That(result, Is.EqualTo(expectedResult));
+        }
+
         [TestCase]
         public void Test_GetListOfNonWorkingDayCountries()
         {

@@ -48,6 +48,7 @@ namespace Foundation.Tests.Unit.Foundation.Resources.ConstantsTests
             Assert.That(allTypes[index++].Name, Is.EqualTo( /* Sec  */ nameof(FDC.ApplicationRole)));
             Assert.That(allTypes[index++].Name, Is.EqualTo( /* Sec  */ nameof(FDC.ApplicationType)));
             Assert.That(allTypes[index++].Name, Is.EqualTo( /* Sec  */ nameof(FDC.ApplicationUserRole)));
+            Assert.That(allTypes[index++].Name, Is.EqualTo( /* Core */ nameof(FDC.ApplicationUserSetting)));
             Assert.That(allTypes[index++].Name, Is.EqualTo( /* Core */ nameof(FDC.ApprovalStatus)));
             Assert.That(allTypes[index++].Name, Is.EqualTo( /* Sec  */ nameof(FDC.AuthenticationToken)));
             Assert.That(allTypes[index++].Name, Is.EqualTo( /* dbo  */ nameof(FDC.Catalogue)));
@@ -228,6 +229,24 @@ namespace Foundation.Tests.Unit.Foundation.Resources.ConstantsTests
             index++; Assert.That(FDC.ApplicationUserRole.ApplicationId, Is.EqualTo(nameof(FDC.ApplicationUserRole.ApplicationId)));
             index++; Assert.That(FDC.ApplicationUserRole.UserProfileId, Is.EqualTo(nameof(FDC.ApplicationUserRole.UserProfileId)));
             index++; Assert.That(FDC.ApplicationUserRole.RoleId, Is.EqualTo(nameof(FDC.ApplicationUserRole.RoleId)));
+
+            Assert.That(propertyInfos.Length, Is.EqualTo(index));
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        [TestCase]
+        public void Test_ApplicationUserSetting()
+        {
+            // This test exists to ensure all the Application User Setting are tested/checked in the next test
+            PropertyInfo[] propertyInfos = GetStaticPropertyInfosForType(typeof(FDC.ApplicationUserSetting));
+            Int32 index = 0;
+
+            index++; Assert.That(FDC.ApplicationUserSetting.EntityName, Is.EqualTo(nameof(FDC.ApplicationUserSetting)));
+            index++; Assert.That(FDC.ApplicationUserSetting.ApplicationId, Is.EqualTo(nameof(FDC.ApplicationUserSetting.ApplicationId)));
+            index++; Assert.That(FDC.ApplicationUserSetting.Key, Is.EqualTo(nameof(FDC.ApplicationUserSetting.Key)));
+            index++; Assert.That(FDC.ApplicationUserSetting.Value, Is.EqualTo(nameof(FDC.ApplicationUserSetting.Value)));
 
             Assert.That(propertyInfos.Length, Is.EqualTo(index));
         }
@@ -1117,6 +1136,7 @@ namespace Foundation.Tests.Unit.Foundation.Resources.ConstantsTests
             index++; Assert.That(FDC.TableNames.MenuItem, Is.EqualTo($"[app].[{nameof(FDC.TableNames.MenuItem)}]"));
 
             index++; Assert.That(FDC.TableNames.ApplicationConfiguration, Is.EqualTo($"[core].[{nameof(FDC.TableNames.ApplicationConfiguration)}]"));
+            index++; Assert.That(FDC.TableNames.ApplicationUserSetting, Is.EqualTo($"[core].[{nameof(FDC.TableNames.ApplicationUserSetting)}]"));
             index++; Assert.That(FDC.TableNames.ApprovalStatus, Is.EqualTo($"[core].[{nameof(FDC.TableNames.ApprovalStatus)}]"));
             index++; Assert.That(FDC.TableNames.Calendar, Is.EqualTo($"[core].[{nameof(FDC.TableNames.Calendar)}]"));
             index++; Assert.That(FDC.TableNames.ConfigurationScope, Is.EqualTo($"[core].[{nameof(FDC.TableNames.ConfigurationScope)}]"));

@@ -4,6 +4,8 @@
 // </copyright>
 //-----------------------------------------------------------------------
 
+using Foundation.Interfaces.BusinessProcess.Core.NonWorkingDaySupport;
+
 namespace Foundation.Interfaces
 {
     /// <summary>
@@ -18,5 +20,12 @@ namespace Foundation.Interfaces
         ///   The non-working day
         /// </returns>
         INonWorkingDay? Get(EntityId countryId, DateTime date);
+
+        /// <summary>
+        /// Updates Bank Holiday calendar
+        /// </summary>
+        /// <param name="country"></param>
+        /// <param name="bankHolidaysData"></param>
+        void UpdateBankHolidayCalendar(ICountry country, RootObject? bankHolidaysData);
     }
 }

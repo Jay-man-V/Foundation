@@ -189,7 +189,7 @@ namespace Foundation.Tests.Unit.Foundation.Models
             Assert.That(clonedFoundationModel.Description, Is.EqualTo(foundationModel.Description));
             Assert.That(clonedFoundationModel.Name, Is.EqualTo(foundationModel.Name));
             Assert.That(clonedFoundationModel.ImagePicture, Is.Not.EqualTo(foundationModel.ImagePicture));
-            //Assert.That(foundationModel.ImagePicture.CompareAsByteArray(cloakedfoundationModel.ImagePicture));
+            //Assert.That(foundationModel.ImagePicture.CompareAsByteArray(clonedFoundationModel.ImagePicture));
         }
 
         [TestCase]

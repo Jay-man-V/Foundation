@@ -50,9 +50,7 @@ namespace Foundation.Tests.Unit.Foundation.ViewModels.CoreTests
 
         protected override INonWorkingDayViewModel CreateViewModel(IDateTimeService dateTimeService)
         {
-            ICountryProcess countryProcess = Substitute.For<ICountryProcess>();
-
-            INonWorkingDayViewModel viewModel = new NonWorkingDayViewModel(CoreInstance, RunTimeEnvironmentSettings, dateTimeService, WpfApplicationObjects, FileApi, BusinessProcess, countryProcess);
+            INonWorkingDayViewModel viewModel = new NonWorkingDayViewModel(CoreInstance, RunTimeEnvironmentSettings, dateTimeService, WpfApplicationObjects, FileApi, BusinessProcess);
 
             return viewModel;
         }
@@ -89,7 +87,7 @@ namespace Foundation.Tests.Unit.Foundation.ViewModels.CoreTests
 
             TheViewModel!.Filter1SelectedItem = retVal;
 
-;           IEnumerable<ICountry> countries = MakeListOfCountries();
+            IEnumerable<ICountry> countries = MakeListOfCountries();
             BusinessProcess.GetListOfNonWorkingDayCountries(Arg.Any<IEnumerable<INonWorkingDay>>()).Returns(countries);
 
             List<String> years = ["2021", "2022", "2023", "2024", "2025"];

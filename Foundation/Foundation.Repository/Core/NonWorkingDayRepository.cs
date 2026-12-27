@@ -9,6 +9,8 @@ using System.Data;
 using Foundation.Common;
 using Foundation.DataAccess.Database;
 using Foundation.Interfaces;
+using Foundation.Interfaces.BusinessProcess.Core.NonWorkingDaySupport;
+using Foundation.Resources;
 
 using FDC = Foundation.Resources.Constants.DataColumns;
 
@@ -83,6 +85,39 @@ namespace Foundation.Repository.Core
             LoggingHelpers.TraceCallReturn(retVal);
 
             return retVal;
+        }
+
+        /// <inheritdoc cref="INonWorkingDayRepository.UpdateBankHolidayCalendar(ICountry, RootObject?)"/>
+        public void UpdateBankHolidayCalendar(ICountry country, RootObject? bankHolidaysData)
+        {
+            LoggingHelpers.TraceCallEnter(country, bankHolidaysData);
+
+            if (bankHolidaysData is { EnglandAndWales: not null })
+            {
+                List<INonWorkingDay> toSave = [];
+
+                foreach (BankHolidayEvent holidayEvent in bankHolidaysData.EnglandAndWales.Events)
+                {
+                    INonWorkingDay? nonWorkingDay = Get(country.Id, holidayEvent.BankHolidayDate);
+
+                    if (nonWorkingDay == null)
+                    {
+                        nonWorkingDay = Core.IoC.Get<INonWorkingDay>();
+                        nonWorkingDay.CountryId = country.Id;
+                        nonWorkingDay.Date = holidayEvent.BankHolidayDate;
+                        nonWorkingDay.Description = holidayEvent.Title;
+                        nonWorkingDay.Notes = holidayEvent.Notes;
+                        nonWorkingDay.ValidFrom = DateTimeService.SystemUtcDateTimeNow;
+                        nonWorkingDay.ValidTo = ApplicationDefaultValues.DefaultValidToDateTime;
+
+                        toSave.Add(nonWorkingDay);
+                    }
+                }
+
+                Save(toSave);
+            }
+
+            LoggingHelpers.TraceCallReturn();
         }
     }
 }
