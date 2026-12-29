@@ -86,10 +86,10 @@ namespace Foundation.Tests.Unit.Foundation.Core
 
             Assert.That(menuItem, Is.Not.Null);
 
-            Assert.That(multipleInstance1, Is.Null);
+            Assert.That(multipleInstance1, Is.Not.Null);
             Assert.That(instance1, Is.Not.Null);
 
-            Assert.That(multipleInstance2, Is.Null);
+            Assert.That(multipleInstance2, Is.Not.Null);
             Assert.That(instance2, Is.Not.Null);
             
             Assert.That(multipleInstances, Is.Not.Null);

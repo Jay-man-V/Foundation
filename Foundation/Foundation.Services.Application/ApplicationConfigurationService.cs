@@ -129,7 +129,7 @@ namespace Foundation.Services.Application
 
             if (applicationConfiguration.IsSecret)
             {
-                loadedValue = SecretProviderService.GetSecretString(applicationId, loadedValue);
+                loadedValue = SecretProviderService.GetSecretString(applicationId, key);
             }
 
             if (applicationConfiguration.IsEncrypted)
@@ -139,7 +139,7 @@ namespace Foundation.Services.Application
 
             TValue retVal = SerialisationHelpers.Deserialise<TValue>(loadedValue);
 
-            LoggingHelpers.TraceCallReturn(retVal);
+            LoggingHelpers.TraceCallReturn(applicationConfiguration.IsSecret || applicationConfiguration.IsEncrypted ? $"{nameof(retVal)} not logged" : retVal);
 
             return retVal;
         }

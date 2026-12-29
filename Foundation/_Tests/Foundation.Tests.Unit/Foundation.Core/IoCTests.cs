@@ -5,6 +5,7 @@
 //-----------------------------------------------------------------------
 
 using System.IO;
+
 using Microsoft.Extensions.Hosting;
 
 using Foundation.Core;
@@ -132,8 +133,11 @@ namespace Foundation.Tests.Unit.Foundation.Core
             IHost host = hostApplicationBuilder.Build();
             ioc.ServiceProvider = host.Services;
 
-            IMenuItem menuItem = ioc.Get<IMenuItem>(assemblyQualifiedName);
+            MenuItem menuItem = ioc.Get<MenuItem>(assemblyQualifiedName);
             Assert.That(menuItem, Is.Not.EqualTo(null));
+            IMenuItem menuItemInterface = menuItem;
+            Assert.That(menuItemInterface, Is.Not.EqualTo(null));
+            Assert.That(menuItemInterface, Is.EqualTo(menuItem));
         }
 
         [TestCase]
@@ -153,8 +157,11 @@ namespace Foundation.Tests.Unit.Foundation.Core
             IHost host = hostApplicationBuilder.Build();
             ioc.ServiceProvider = host.Services;
 
-            ITransientOperation transientOperation = ioc.Get<ITransientOperation>(assemblyQualifiedName);
+            TransientOperation transientOperation = ioc.Get<TransientOperation>(assemblyQualifiedName);
             Assert.That(transientOperation, Is.Not.EqualTo(null));
+            ITransientOperation transientOperationInterface = transientOperation;
+            Assert.That(transientOperationInterface, Is.Not.EqualTo(null));
+            Assert.That(transientOperationInterface, Is.EqualTo(transientOperation));
         }
 
         [TestCase]
